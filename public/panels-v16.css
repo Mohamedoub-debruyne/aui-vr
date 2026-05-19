@@ -1,0 +1,279 @@
+/* ════════════════════════════════════════════════════════════════
+   AUI IMMERSIVE LAB — v16 PANELS ALWAYS VISIBLE
+   ────────────────────────────────────────────────────────────────
+   User feedback: "place for tutor and sims can't be seen"
+   The panels exist but were tucked in corners and overlapping
+   other HUD elements, making them invisible or easy to miss.
+   This CSS:
+     1. Repositions Sims panel to LEFT SIDE, full height, always visible
+     2. Repositions AI Tutor panel to RIGHT SIDE, full height
+     3. Slides panel BOTTOM-CENTER with clear visibility
+     4. Every panel has a clear title bar with close button
+     5. Dock stays at bottom-center, spaced to not overlap panels
+   ════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   PANELS — positioned as side drawers, always visible when open
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Sim panel — LEFT side drawer */
+#simP{
+  top:80px !important;
+  bottom:100px !important;
+  left:16px !important;
+  right:auto !important;
+  width:340px !important;
+  max-width:calc(100vw - 32px) !important;
+  max-height:none !important;
+  height:auto !important;
+  padding:0 !important;
+  display:none;
+  flex-direction:column !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.96), rgba(5,7,13,0.98)) !important;
+  border:1px solid rgba(212,175,55,0.4) !important;
+  border-radius:18px !important;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 0 40px rgba(212,175,55,0.15) !important;
+  overflow:hidden !important;
+  z-index:9500 !important;
+}
+#simP.v16-ready{display:flex !important}
+
+/* Title bar for sim panel */
+#simP::before{
+  content:"🔬 Simulations · 57 Available";
+  display:block;
+  padding:16px 20px;
+  background:linear-gradient(90deg, rgba(212,175,55,0.18), rgba(110,231,255,0.06)) !important;
+  border-bottom:1px solid rgba(212,175,55,0.3);
+  color:#f4d57a;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:0.3px;
+  flex-shrink:0;
+}
+
+/* Make sim panel body scrollable independently */
+#simP{
+  overflow-y:auto !important;
+}
+#simP > *:not(.phdr):not(::before){
+  padding:0 !important;
+}
+
+/* AI Tutor — RIGHT side drawer */
+#aiP{
+  top:80px !important;
+  bottom:100px !important;
+  right:16px !important;
+  left:auto !important;
+  width:380px !important;
+  max-width:calc(100vw - 32px) !important;
+  max-height:none !important;
+  height:auto !important;
+  display:none;
+  flex-direction:column !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.96), rgba(5,7,13,0.98)) !important;
+  border:1px solid rgba(110,231,255,0.35) !important;
+  border-radius:18px !important;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 40px rgba(110,231,255,0.15) !important;
+  z-index:9500 !important;
+  overflow:hidden !important;
+}
+
+/* Title bar for AI panel */
+#aiP::before{
+  content:"📚 AI Tutor · Llama 3.3 70B";
+  display:block;
+  padding:16px 20px;
+  background:linear-gradient(90deg, rgba(110,231,255,0.2), rgba(167,139,250,0.08)) !important;
+  border-bottom:1px solid rgba(110,231,255,0.3);
+  color:#6ee7ff;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:18px;
+  font-weight:500;
+  flex-shrink:0;
+}
+
+/* Chat — RIGHT-BOTTOM */
+#chatP{
+  top:auto !important;
+  bottom:110px !important;
+  right:16px !important;
+  width:340px !important;
+  max-height:400px !important;
+  z-index:9500 !important;
+  border:1px solid rgba(167,139,250,0.35) !important;
+  border-radius:18px !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.96), rgba(5,7,13,0.98)) !important;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(167,139,250,0.12) !important;
+}
+
+/* Users — RIGHT below chat (or left below sims) */
+#usersP{
+  top:80px !important;
+  bottom:auto !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:340px !important;
+  max-height:60vh !important;
+  z-index:9500 !important;
+  border:1px solid rgba(110,231,255,0.3) !important;
+  border-radius:18px !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.96), rgba(5,7,13,0.98)) !important;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7) !important;
+}
+
+/* Slides — BOTTOM center, above dock */
+#slideP{
+  bottom:95px !important;
+  top:auto !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  z-index:9500 !important;
+  padding:14px 24px !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.94), rgba(5,7,13,0.97)) !important;
+  border:1px solid rgba(212,175,55,0.4) !important;
+  border-radius:999px !important;
+  box-shadow:0 16px 40px rgba(0,0,0,0.6), 0 0 32px rgba(212,175,55,0.15) !important;
+}
+
+/* Emoji / analytics / annot panels — consistent treatment */
+#emojiP, #analyticsP, #annotP{
+  z-index:9500 !important;
+  border:1px solid rgba(212,175,55,0.3) !important;
+  border-radius:18px !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.96), rgba(5,7,13,0.98)) !important;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7) !important;
+}
+
+/* Analytics panel — full center */
+#analyticsP{
+  top:80px !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:600px !important;
+  max-width:calc(100vw - 32px) !important;
+  max-height:75vh !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PANEL HEADERS — ensure close X is always visible
+   ═══════════════════════════════════════════════════════════════ */
+.phdr{
+  position:sticky !important;
+  top:0 !important;
+  padding:14px 18px !important;
+  background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(110,231,255,0.04)) !important;
+  border-bottom:1px solid rgba(212,175,55,0.2) !important;
+  font-family:"Cormorant Garamond",Georgia,serif !important;
+  font-size:18px !important;
+  font-weight:500 !important;
+  color:#f4d57a !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  z-index:10 !important;
+}
+.phdr::before{
+  content:"";
+  width:4px;
+  height:18px;
+  background:linear-gradient(180deg, #d4af37, #6ee7ff);
+  border-radius:2px;
+  box-shadow:0 0 8px rgba(212,175,55,0.6);
+}
+.phdr .x{
+  margin-left:auto !important;
+  width:32px !important;
+  height:32px !important;
+  border-radius:8px !important;
+  background:rgba(7,9,18,0.7) !important;
+  border:1px solid rgba(110,231,255,0.25) !important;
+  color:#9ba4b5 !important;
+  font-size:16px !important;
+  cursor:pointer !important;
+  transition:all 0.2s !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.phdr .x:hover{
+  border-color:#e76f51 !important;
+  color:#e76f51 !important;
+  background:rgba(231,111,81,0.1) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DOCK — make it beefier and more obvious
+   ═══════════════════════════════════════════════════════════════ */
+#hud{
+  bottom:16px !important;
+  padding:10px !important;
+  gap:4px !important;
+  max-width:calc(100vw - 32px) !important;
+  background:linear-gradient(180deg, rgba(10,15,28,0.92), rgba(5,7,13,0.98)) !important;
+  border:1px solid rgba(212,175,55,0.35) !important;
+  border-radius:16px !important;
+  box-shadow:
+    0 16px 48px rgba(0,0,0,0.6),
+    0 0 40px rgba(212,175,55,0.12) !important;
+  z-index:9600 !important;
+}
+
+#hud .hb{
+  padding:10px 14px !important;
+  font-size:12px !important;
+  font-family:"Space Mono",monospace !important;
+  font-weight:600 !important;
+  letter-spacing:0.5px !important;
+  border:1px solid transparent !important;
+  border-radius:10px !important;
+  background:transparent !important;
+  color:#f4efe4 !important;
+  cursor:pointer !important;
+  transition:all 0.18s !important;
+  white-space:nowrap !important;
+}
+#hud .hb:hover{
+  background:linear-gradient(180deg, rgba(212,175,55,0.18), rgba(110,231,255,0.08)) !important;
+  border-color:rgba(212,175,55,0.4) !important;
+  color:#f4d57a !important;
+  transform:translateY(-1px) !important;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3), 0 0 14px rgba(212,175,55,0.2) !important;
+}
+
+#hud .hdv{
+  width:1px !important;
+  height:20px !important;
+  background:linear-gradient(180deg, transparent, rgba(212,175,55,0.3), transparent) !important;
+  margin:0 2px !important;
+  align-self:center;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — on small screens panels go full-width overlay
+   ═══════════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  #simP, #aiP, #chatP, #usersP, #analyticsP{
+    left:8px !important;
+    right:8px !important;
+    width:auto !important;
+    max-width:none !important;
+    transform:none !important;
+  }
+  #aiP{top:80px !important;bottom:100px !important}
+  #simP{top:80px !important;bottom:100px !important}
+  #chatP{bottom:100px !important;top:auto !important;max-height:50vh !important}
+  #hud{
+    flex-wrap:wrap !important;
+    max-width:calc(100vw - 16px) !important;
+    justify-content:center !important;
+  }
+  #hud .hb{padding:8px 10px !important;font-size:11px !important}
+}
